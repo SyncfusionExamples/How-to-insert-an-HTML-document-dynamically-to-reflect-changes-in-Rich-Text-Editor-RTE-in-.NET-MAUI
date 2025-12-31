@@ -1,0 +1,37 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:rte="clr-namespace:Syncfusion.Maui.RichTextEditor;assembly=Syncfusion.Maui.RichTextEditor"
+             x:Class="RTE_Html_Dynamic_Sample.MainPage">
+
+    <ContentPage.Resources>
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#512BD4" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="18,10" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+        <Style x:Key="OutlineButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="TextColor" Value="#512BD4" />
+            <Setter Property="BorderColor" Value="#512BD4" />
+            <Setter Property="BorderWidth" Value="1.5" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="18,10" />
+        </Style>
+    </ContentPage.Resources>
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="10">
+            <Button Grid.Column="0" Text="Load HTML" Style="{StaticResource PrimaryButton}" Clicked="OnLoadClicked" />
+            <Button Grid.Column="1" Text="Refresh" Style="{StaticResource OutlineButton}" Clicked="OnRefreshClicked" />
+        </Grid>
+
+        <Border StrokeThickness="1" Stroke="#DDDDDD" Padding="6" StrokeShape="RoundRectangle 8">
+            <rte:SfRichTextEditor x:Name="Rte" HeightRequest="520" />
+        </Border>
+
+        <Label x:Name="Status" TextColor="#666" FontSize="12" LineBreakMode="WordWrap" IsVisible="True"/>
+    </VerticalStackLayout>
+
+</ContentPage>
