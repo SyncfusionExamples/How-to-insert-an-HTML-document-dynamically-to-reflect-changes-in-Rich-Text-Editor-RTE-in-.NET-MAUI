@@ -1,28 +1,42 @@
-﻿using System.Text;
+﻿using System.Reflection;
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace RTE_Html_Dynamic_Sample
 {
     public partial class MainPage : ContentPage
     {
-        const string _savePath = @"D:\RTE_Html_Dynamic_Sample\Resources\Raw\sample.html";
+        readonly string _savePath;
+
         public MainPage()
         {
             InitializeComponent();
+            var appData = FileSystem.AppDataDirectory;
+            _savePath = Path.Combine(appData, "sample.html");
         }
+
         private async Task EnsureLocalHtmlAsync()
         {
             try
             {
-                if (File.Exists(_savePath))
+                if (!File.Exists(_savePath))
                 {
-                    var html = await File.ReadAllTextAsync(_savePath, Encoding.UTF8);
-                    var value = Regex.Replace(html, @"\n", ""); // normalize line endings
-                    Rte.HtmlText = value;
-                    Status.Text = $"Loaded: {_savePath}";
-                    return;
+                    var asm = typeof(App).GetTypeInfo().Assembly;
+                    // Update this string to match your actual resource ID
+                    const string resourceId = "RTE_Html_Dynamic_Sample.Resources.Raw.sample.html";
 
+                    using var stream = asm.GetManifestResourceStream(resourceId)
+                        ?? throw new FileNotFoundException($"Embedded resource not found: {resourceId}");
+
+                    using var reader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
+                    var html = await reader.ReadToEndAsync();
+                    await File.WriteAllTextAsync(_savePath, html, Encoding.UTF8);
                 }
+
+                var htmlText = await File.ReadAllTextAsync(_savePath, Encoding.UTF8);
+                var normalized = Regex.Replace(htmlText, @"\r?\n", "");
+                Rte.HtmlText = normalized;
+                Status.Text = $"Loaded: {_savePath}";
             }
             catch (Exception ex)
             {
@@ -30,6 +44,7 @@ namespace RTE_Html_Dynamic_Sample
                 throw;
             }
         }
+
         private async void OnLoadClicked(object? sender, EventArgs e)
         {
             try

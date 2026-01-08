@@ -64,9 +64,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiAsset Update="Resources\Raw\sample.html">
+	  <EmbeddedResource Include="Resources\Raw\sample.html">
 	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </MauiAsset>
+	  </EmbeddedResource>
 	</ItemGroup>
 
 </Project>
