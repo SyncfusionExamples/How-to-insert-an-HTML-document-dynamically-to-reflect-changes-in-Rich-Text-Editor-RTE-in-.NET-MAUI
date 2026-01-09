@@ -16,7 +16,7 @@ The .NET MAUI Rich Text Editor provides a simple yet powerful editor interface f
 - **Toolbar Customization**: Fully configurable toolbar for personalized UI.
 
 ## Output
-
+![RTE LoadHTMLText Dynamically](https://github.com/user-attachments/assets/75af6b4e-9d0d-4001-a6de-643c4c6da731)
 
 ## Troubleshooting
 ### Path Too Long Exception
