@@ -1,5 +1,5 @@
 # How to insert an HTML document dynamically to reflect changes in Rich Text Editor RTE in .NET-MAUI
-Learn how to dynamically insert and update HTML content in a .NET MAUI Rich Text Editor (RTE), so that changes are reflected without restarting the application.
+Learn how to dynamically insert and update HTML content in a [.NET MAUI Rich Text Editor](https://www.syncfusion.com/maui-controls/maui-rich-text-editor) (RTE), so that changes are reflected without restarting the application.
 
 ## Overview
 This guide explains how to dynamically load an HTML document into a .NET MAUI Rich Text Editor (RTE), reflect user edits back to persistent storage, and refresh the editor when the underlying HTML content changes. It focuses on architectural flow and best practices without code samples.
